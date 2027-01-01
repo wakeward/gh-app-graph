@@ -1,10 +1,10 @@
 {
   "build_meta": {
-    "built_at": "2026-12-28T15:08:43.189671009Z",
+    "built_at": "2027-01-01T15:48:51.959620167Z",
     "github_docs_api_version": "2026-03-10",
     "permission_count": 106,
     "dependency_edge_count": 20,
-    "toxic_combination_count": 21,
+    "toxic_combination_count": 19,
     "draft_data_notice": "permissions metadata is DRAFT seed data; dependencies include auto-detected Type A overlaps from octokit/app-permissions (subset of live GitHub permissions)."
   },
   "permissions": [
@@ -2789,26 +2789,6 @@
       "source": "migrate-toxic-combinations CSV"
     },
     {
-      "id": "ci-cd-pipeline-takeover-exfiltration-contents-write-workflows-write",
-      "technique": "CI/CD Pipeline Takeover \u0026 Exfiltration",
-      "permissions": [
-        {
-          "api_key": "workflows",
-          "access": "write"
-        },
-        {
-          "api_key": "contents",
-          "access": "write"
-        }
-      ],
-      "blast_radius": "Critical",
-      "risk_description": "CI/CD Pipeline Takeover \u0026 Exfiltration (Critical)",
-      "exploit_path": "Injects arbitrary build steps into Actions YAML and dispatches runs to exfiltrate all repository/org secrets and OIDC cloud tokens.",
-      "overlaps_technical_dependency": false,
-      "platform_availability": "all",
-      "source": "migrate-toxic-combinations CSV"
-    },
-    {
       "id": "copilot-rag-context-poisoning",
       "technique": "Copilot RAG Context Poisoning",
       "permissions": [
@@ -2974,26 +2954,6 @@
       "permissions": [
         {
           "api_key": "organization_hooks",
-          "access": "write"
-        },
-        {
-          "api_key": "contents",
-          "access": "read"
-        }
-      ],
-      "blast_radius": "High",
-      "risk_description": "Real-Time Data Tap (High)",
-      "exploit_path": "Establishes a silent data exfiltration pipeline (webhook) for all repository code changes, PR comments, and issue data, requiring only read access to the underlying code.",
-      "overlaps_technical_dependency": false,
-      "platform_availability": "all",
-      "source": "migrate-toxic-combinations CSV"
-    },
-    {
-      "id": "real-time-data-tap-contents-read-repository-hooks-write",
-      "technique": "Real-Time Data Tap",
-      "permissions": [
-        {
-          "api_key": "repository_hooks",
           "access": "write"
         },
         {

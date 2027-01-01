@@ -27,7 +27,6 @@ Critical escalation remains in **multi-grant** toxic combinations:
 |---|---|
 | `ransomware-code-destruction` | `contents: write` + `administration: write` |
 | `arbitrary-code-execution` | `contents: write` + `workflows: write` |
-| `ci-cd-pipeline-takeover-exfiltration-contents-write-workflows-write` | same |
 | `autonomous-gatekeeper-bypass-*` | `contents: write` + `pull_requests: write` + `checks:write` / `statuses:write` |
 
 ---
