@@ -20,7 +20,7 @@ provenance channels:
 | Provenance | Description | Example patterns |
 |---|---|---|
 | `marketplace` | App discovered and installed via GitHub Marketplace | `initial-access-marketplace-typosquat`, `initial-access-marketplace-install-clickthrough` |
-| `third_party_direct` | External publisher; install via OAuth link or vendor docs, not Marketplace | `initial-access-phishing-security-app`, `initial-access-direct-install-link` |
+| `third_party_direct` | External publisher; install via direct install URL or vendor docs, not Marketplace | `initial-access-phishing-security-app`, `initial-access-direct-install-link` |
 | `internal_custom` | Org-owned or team-built App registered on the org account | `initial-access-internal-app-registration` |
 | `enterprise` | Enterprise-scoped App or enterprise-managed install policy | (TBD - theorizing session) |
 

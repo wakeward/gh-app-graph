@@ -89,7 +89,7 @@ repository admin.
 
 Implication for **likelihood reasoning** (blog, threat model, manual review):
 
-- Installed Apps with **org-level permissions** or **`administration: write`**
+- Installed Apps with **org-level permissions** or the repository **`administration`** permission
   could not have been installed via the repository-admin-only path (owner or
   enterprise install required).
 - The repository-admin path is a **lower-friction initial access** route -
@@ -117,10 +117,10 @@ This is educational context only - not automated by `gh-app-check`.
 | Observation (App permissions installed) | Likely user install gate |
 |---|---|
 | Any org-level permission grant | Not repository-admin-only install |
-| `administration: write` | Not repository-admin-only install |
+| Repository `administration` permission, read or write | Not repository-admin-only install |
 | `organization_administration: write` | Organization or enterprise owner path |
 | `enterprise_*` permissions | Enterprise-owned App context (see restriction above) |
-| Narrow repo-only grants, no admin write | May include repository-admin install path |
+| Narrow repo-only grants, no repository `administration` permission | May include repository-admin install path |
 
 ---
 
