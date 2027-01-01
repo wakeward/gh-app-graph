@@ -17,7 +17,7 @@ Where an App enters the org - the primary lens for initial access:
 | Provenance | Meaning |
 |---|---|
 | `marketplace` | Installed from GitHub Marketplace |
-| `third_party_direct` | External publisher; direct OAuth install link or vendor channel |
+| `third_party_direct` | External publisher; direct install link or vendor channel |
 | `internal_custom` | Org-owned or team-built App on the org account |
 | `enterprise` | Enterprise-owned App; enterprise-level install |
 
@@ -44,10 +44,10 @@ field: `install_level[]`. **Reference and blog material only** - not part of
 | Level | Approver | Constraint summary |
 |---|---|---|
 | `enterprise` | Enterprise Owner only | App Manager cannot install at enterprise level; some enterprise permissions require enterprise-owned App |
-| `organization` | Organization Owner | Org-level permissions, `administration` write, org-wide repo selection |
-| `repository` | Repository admin | Zero org-level permissions; no `administration` write; org policy allows |
+| `organization` | Organization Owner | Org-level permissions, repository `administration` permission, org-wide repo selection |
+| `repository` | Repository admin | Zero org-level permissions; no repository `administration` permission; org policy allows |
 
-For **likelihood reasoning** after an audit: org-level grants or `administration: write`
+For **likelihood reasoning** after an audit: org-level grants or the repository `administration` permission
 on an installation imply a user with org (or enterprise) owner authority approved
 it, not a repository-admin-only path. See the reader's guide in
 [`installation-gates.md`](../installation-gates.md).

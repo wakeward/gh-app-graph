@@ -57,7 +57,7 @@
   actor_preconditions:
     - Ability to trigger credible GitHub notifications or direct contact with an Organization Owner
   execution_preconditions:
-    - Organization Owner completes App installation OAuth flow (repository admin path insufficient if app requests administration or org-level permissions)
+    - Organization Owner completes App installation flow (repository admin path insufficient if app requests the repository administration permission or org-level permissions)
   toxic_combination_ids:
     - ransomware-code-destruction
   enterprise_controls_that_reduce_likelihood:
@@ -125,12 +125,14 @@
   validation_status: desk_trace_draft
 - id: initial-access-direct-install-link
   tactic: initial_access
-  name: Direct OAuth install link (non-Marketplace)
+  name: Direct install link (non-Marketplace)
   description: >
-    A third-party or malicious App is installed via a direct GitHub App OAuth
-    install URL (vendor documentation, email, chat, or issue comment) rather
-    than through Marketplace discovery. The user may not associate the action
-    with installing a persistent integration.
+    A third-party or malicious App is installed via a direct GitHub App install
+    URL such as https://github.com/apps/APP-NAME/installations/new (vendor
+    documentation, email, chat, or issue comment) rather than through
+    Marketplace discovery. The user may not associate the action with
+    installing a persistent integration. OAuth authorization is a separate
+    optional step.
   scenario_refs:
     - S1
   app_provenance:
@@ -141,7 +143,7 @@
     - Attacker controls or distributes an App install URL
     - Organization Owner completes installation (unless manifest qualifies for repository-admin path; see installation-gates.md)
   execution_preconditions:
-    - Victim completes the GitHub App installation OAuth flow
+    - Victim completes the GitHub App installation flow
   toxic_combination_ids: []
   enterprise_controls_that_reduce_likelihood:
     - Restrict third-party App installations
@@ -156,9 +158,10 @@
   name: Leaked GitHub App private key in repository
   description: >
     A GitHub App private key (or webhook/client secret) is committed to a
-    repository or gist. GitHub may auto-revoke exposed App credentials, but an
-    attacker with the material can mint installation tokens for existing
-    installations until the key is rotated.
+    repository or gist. Secret scanning may alert on the key, but GitHub App
+    private keys do not expire and are not auto-revoked. An attacker with the
+    material can mint installation tokens for existing installations until the
+    owner deletes the key.
   scenario_refs:
     - S2b
   app_provenance:
@@ -167,7 +170,7 @@
   actor_preconditions:
     - Read access to repository or gist containing App credentials
   execution_preconditions:
-    - App credentials not yet rotated or revoked
+    - App private key not yet deleted
   toxic_combination_ids: []
   enterprise_controls_that_reduce_likelihood:
     - Secret scanning and push protection
@@ -175,7 +178,7 @@
   observable_artifacts:
     - secret_scanning_alert.create
   sources:
-    - https://docs.github.com/en/apps/using-github-apps/reviewing-and-revoking-authorization-of-github-apps
+    - https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps
   validation_status: desk_trace_draft
 - id: initial-access-repository-admin-install
   tactic: initial_access
@@ -183,8 +186,9 @@
   description: >
     A repository admin installs a GitHub App without Organization Owner
     involvement. GitHub only allows this when the App requests zero
-    organization-level permissions, does not request repository administration
-    write, and the org has not blocked repository admins from installing apps.
+    organization-level permissions, does not request the repository
+    administration permission, and the org has not blocked repository admins
+    from installing apps.
     Access is limited to repositories where the installer is admin.
   scenario_refs:
     - S1
@@ -196,7 +200,7 @@
     - repository
   actor_preconditions:
     - Installer is repository admin on target repos
-    - App manifest excludes org-level permissions and administration write
+    - App manifest excludes org-level permissions and the repository administration permission
     - Org policy allows repository admins to install apps
   execution_preconditions:
     - Install completes with repository-scoped selection only
@@ -246,7 +250,7 @@
     A party registers or controls a GitHub App manifest with elevated requested
     permissions and obtains an org installation only after an Organization Owner
     approves the install or upgrade. Required for org-level permissions,
-    repository administration write, and org-wide repository selection.
+    the repository administration permission, and org-wide repository selection.
   scenario_refs:
     - S1
   app_provenance:
