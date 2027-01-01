@@ -108,26 +108,6 @@
     "source": "migrate-toxic-combinations CSV"
   },
   {
-    "id": "ci-cd-pipeline-takeover-exfiltration-contents-write-workflows-write",
-    "technique": "CI/CD Pipeline Takeover \u0026 Exfiltration",
-    "permissions": [
-      {
-        "api_key": "workflows",
-        "access": "write"
-      },
-      {
-        "api_key": "contents",
-        "access": "write"
-      }
-    ],
-    "blast_radius": "Critical",
-    "risk_description": "CI/CD Pipeline Takeover \u0026 Exfiltration (Critical)",
-    "exploit_path": "Injects arbitrary build steps into Actions YAML and dispatches runs to exfiltrate all repository/org secrets and OIDC cloud tokens.",
-    "overlaps_technical_dependency": false,
-    "platform_availability": "all",
-    "source": "migrate-toxic-combinations CSV"
-  },
-  {
     "id": "copilot-rag-context-poisoning",
     "technique": "Copilot RAG Context Poisoning",
     "permissions": [
@@ -293,26 +273,6 @@
     "permissions": [
       {
         "api_key": "organization_hooks",
-        "access": "write"
-      },
-      {
-        "api_key": "contents",
-        "access": "read"
-      }
-    ],
-    "blast_radius": "High",
-    "risk_description": "Real-Time Data Tap (High)",
-    "exploit_path": "Establishes a silent data exfiltration pipeline (webhook) for all repository code changes, PR comments, and issue data, requiring only read access to the underlying code.",
-    "overlaps_technical_dependency": false,
-    "platform_availability": "all",
-    "source": "migrate-toxic-combinations CSV"
-  },
-  {
-    "id": "real-time-data-tap-contents-read-repository-hooks-write",
-    "technique": "Real-Time Data Tap",
-    "permissions": [
-      {
-        "api_key": "repository_hooks",
         "access": "write"
       },
       {
